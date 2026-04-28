@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: imagesimilatiry
+  datasource:
+    url: jdbc:postgresql://localhost:5432/image_catalog_db
+    username: admin
+    password: password
+    hikari:
+      maximum-pool-size: 20
+  threads:
+    virtual:
+      enabled: true
+
+  servlet:
+    multipart:
+      max-request-size: 20MB
+      max-file-size: 20MB
+
+
+  jpa:
+    defer-datasource-initialization: true
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  sql:
+    init:
+      mode: always
+app:
+  images:
+    path: /Users/mac-Z26NFARA/Downloads/extract_image_PixL

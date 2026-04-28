@@ -1,0 +1,55 @@
+name: image-similarity
+version: '3.8'
+
+services:
+  postgres-vector:
+    image: pgvector/pgvector:pg16
+    container_name: postgres-vector-poc
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: image_catalog_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - pgnetwork
+    restart: unless-stopped
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin-poc
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: password
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres-vector
+    networks:
+      - pgnetwork
+    restart: unless-stopped
+
+  embedding-service:
+    build: ./api-embedding
+    container_name: embedding-service-poc
+    environment:
+      - HF_HOME=/models_cache
+      - HF_HUB_DISABLE_SSL_VERIFICATION=1
+      - REQUESTS_CA_BUNDLE=
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - models_cache:/models_cache
+    networks:
+      - pgnetwork
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  models_cache:
+
+networks:
+  pgnetwork:
