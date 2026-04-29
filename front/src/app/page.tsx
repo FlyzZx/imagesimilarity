@@ -10,6 +10,7 @@ import {SearchPayload, SearchResult} from "@/types/search";
 import {useState} from "react";
 import {useSearch} from "@/hooks/useSearch";
 import {ResultCard} from "@/components/feature/result-card";
+import {Separator} from "@/components/ui/separator";
 
 export default function Home() {
 
@@ -125,8 +126,9 @@ export default function Home() {
           </FieldGroup>
         </FieldSet>
       </form>
+      <Separator className="mb-4 mt-4"/>
       {data && data.length > 0 && (
-        <section className="flex flex-row flex-wrap gap-4 mt-8">
+        <section className="flex flex-row flex-wrap gap-4">
           {data.map((result: SearchResult) => <ResultCard result={result} key={result.uuid}/>)}
         </section>
       )}
