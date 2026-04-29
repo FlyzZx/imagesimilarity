@@ -26,7 +26,7 @@ public class ImageEntity {
 
     private String fileName;
 
-    @Column(columnDefinition = "vector(512)")
+    @Column(columnDefinition = "vector(768)")
     private float[] embedding;
 
     private LocalDateTime createdAt;

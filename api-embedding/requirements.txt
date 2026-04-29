@@ -1,4 +1,11 @@
+--index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+
+--extra-index-url https://pypi.org/simple
 fastapi
 uvicorn
 sentence-transformers
 Pillow
+sentencepiece
+protobuf

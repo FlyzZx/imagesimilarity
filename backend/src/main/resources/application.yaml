@@ -31,4 +31,6 @@ spring:
       mode: always
 app:
   images:
-    path: /Users/mac-Z26NFARA/Downloads/extract_image_PixL
+    path: /Users/mac-Z26NFARA/Downloads/sports
+  ingestion:
+    batch-size: 64

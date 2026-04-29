@@ -7,14 +7,17 @@ from sentence_transformers import SentenceTransformer
 from PIL import Image
 import base64
 import io
+import os
+os.environ['CURL_CA_BUNDLE'] = ''
+os.environ['PYTHONHTTPSVERIFY'] = '0'
 
 from sentence_transformers.util import cos_sim
 
 app = FastAPI(title="Image Embedding API")
 
 print("Initialisation des modèles...")
-model_fast = SentenceTransformer('/app/models/clip-ViT-B-32')
-model_heavy = SentenceTransformer('/app/models/clip-ViT-L-14')
+model_fast = SentenceTransformer('/app/models/fast')
+model_heavy = SentenceTransformer('/app/models/heavy')
 print("Modèles prêts !")
 
 class ImageRequest(BaseModel):
@@ -22,6 +25,7 @@ class ImageRequest(BaseModel):
 
 class BatchImageRequest(BaseModel):
     images_base64: List[str]
+    batchSize: int = 32
 
 class RerankRequest(BaseModel):
     input_image: str
@@ -51,7 +55,7 @@ def get_embeddings_batch(request: BatchImageRequest):
             img = Image.open(io.BytesIO(img_data)).convert("RGB")
             images.append(img)
 
-        embeddings = model_fast.encode(images, batch_size=32)
+        embeddings = model_fast.encode(images, batch_size=request.batchSize)
 
         return {"embeddings": embeddings.tolist()}
 

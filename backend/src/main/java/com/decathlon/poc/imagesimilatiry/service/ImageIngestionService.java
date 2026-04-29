@@ -29,10 +29,12 @@ public class ImageIngestionService {
     @Value("${app.images.path}")
     private String imagesLocation;
 
+    @Value("${app.ingestion.batch-size}")
+    private int batchSize;
+
     private final ImageRepository imageRepository;
     private final LocalEmbeddingService localEmbeddingService;
-    private static final int BATCH_SIZE = 32;
-    private final Semaphore aiSemaphore = new Semaphore(4);
+    private final Semaphore aiSemaphore = new Semaphore(8);
 
     public void processAllImages() {
         Path startPath = Paths.get(imagesLocation);
@@ -59,8 +61,8 @@ public class ImageIngestionService {
         System.out.println(allImagePaths.size() + " images trouvées. Lancement du traitement par lots...");
 
         try (ExecutorService executorService = Executors.newVirtualThreadPerTaskExecutor()) {
-            for (int i = 0; i < allImagePaths.size(); i += BATCH_SIZE) {
-                int end = Math.min(i + BATCH_SIZE, allImagePaths.size());
+            for (int i = 0; i < allImagePaths.size(); i += batchSize) {
+                int end = Math.min(i + batchSize, allImagePaths.size());
                 List<Path> batch = allImagePaths.subList(i, end);
                 executorService.submit(() -> processBatchWithThrottling(batch));
             }
@@ -127,5 +129,5 @@ public class ImageIngestionService {
         }
     }
 
-    
+
 }

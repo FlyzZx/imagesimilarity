@@ -41,7 +41,8 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ./models:/app/models
+      - ./models/clip-ViT-B-32:/app/models/fast
+      - ./models/clip-ViT-L-14:/app/models/heavy
       - models_cache:/models_cache
     networks:
       - pgnetwork
